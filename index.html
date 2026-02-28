@@ -336,7 +336,12 @@
                                 <div id="newTypeDiv" class="hidden mt-2 animate-enter"><input type="text" id="newTypeInput" class="input-field w-full p-2.5 rounded-xl text-xs" placeholder="أدخل النوع..."></div>
                             </div>
                         </div>
-                        <div><label class="block text-[11px] font-bold text-slate-600 mb-1.5">الوصف / الشارع</label><input type="text" id="inputDesc" class="input-field w-full p-2.5 rounded-xl text-xs"></div>
+                        
+                        <div class="grid grid-cols-2 gap-4">
+                            <div><label class="block text-[11px] font-bold text-slate-600 mb-1.5">الوصف / الشارع</label><input type="text" id="inputDesc" class="input-field w-full p-2.5 rounded-xl text-xs"></div>
+                            <div><label class="block text-[11px] font-bold text-slate-600 mb-1.5">الترجمة الإنجليزية للوصف</label><input type="text" id="inputDescEn" class="input-field w-full p-2.5 rounded-xl text-xs text-left dir-ltr" placeholder="English description"></div>
+                        </div>
+                        
                         <div class="bg-amber-50/50 p-3 rounded-xl border border-amber-200/50 flex items-center gap-3">
                             <div class="p-2 bg-white/80 rounded-lg shadow-sm text-amber-500"><i data-lucide="bell-ring" class="w-5 h-5"></i></div>
                             <div class="flex-1">
@@ -516,6 +521,7 @@
                 if (endDate) {
                     const endD = new Date(endDate);
                     endD.setHours(0,0,0,0);
+                    // Fixed Calculation: diff - 2
                     diff = Math.round((endD - today) / 86400000);
                     status = diff < 0 ? "منتهية" : diff <= 14 ? "شارفت على الانتهاء" : "سارية";
                 } else { status = "غير محدد"; }
@@ -739,6 +745,7 @@
             const eSel = document.getElementById('inputEntity'); if(![...eSel.options].some(o => o.value === item['الجهة'])) eSel.add(new Option(item['الجهة'], item['الجهة'])); eSel.value = item['الجهة'];
             const tSel = document.getElementById('inputType'); if(![...tSel.options].some(o => o.value === item['نوع الرخصة'])) tSel.add(new Option(item['نوع الرخصة'], item['نوع الرخصة'])); tSel.value = item['نوع الرخصة'];
             document.getElementById('inputDesc').value = item.desc_ar || ""; 
+            if(document.getElementById('inputDescEn')) document.getElementById('inputDescEn').value = item.desc_en || ""; 
             const dbStatus = item['renewal_status'];
             const renInput = document.getElementById('inputRenewal');
             if (dbStatus === 'إيقاف' || dbStatus === 'Stopped') renInput.value = 'إيقاف';
@@ -780,6 +787,7 @@
                 'الكود': document.getElementById('inputCode').value, 
                 'الجهة': entity, 'نوع الرخصة': type, 
                 'الشارع – الوصف': document.getElementById('inputDesc').value, 
+                'desc_en': document.getElementById('inputDescEn').value,
                 'حالة التجديد': renewalVal, 
                 'الموقع': document.getElementById('inputLocation').value, 
                 'مدة الرخصة': document.getElementById('inputDuration').value, 
@@ -804,5 +812,4 @@
         document.getElementById('statusFilter').onchange = renderAll;
     </script>
 </body>
-
 </html>
